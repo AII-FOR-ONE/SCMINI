@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07070b" />
+    <title>SCMINI // สภานักเรียนทั้ง 5</title>
+    <meta
+      name="description"
+      content="แนะนำสมาชิกสภานักเรียน SCMINI ทั้ง 5 คน ในสไตล์ Tactical Banner พร้อมโมชั่นสุดอลังการ รองรับมือถือ แท็บเล็ต และคอมพิวเตอร์"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Thai:wght@300;400;600;700;800;900&family=Oswald:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Ambient VFX Background -->
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-vignette" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- Dramatic Boot Intro Overlay -->
+    <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+      <div class="intro-shutter intro-shutter-top"></div>
+      <div class="intro-shutter intro-shutter-bottom"></div>
+      <div class="intro-core">
+        <div class="intro-badge">STUDENT COUNCIL ARCHIVE // 05 OPERATORS</div>
+        <div class="intro-logo">SCMINI</div>
+        <div class="intro-sub">สภานักเรียน · EXECUTIVE ROSTER</div>
+        <div class="intro-progress">
+          <div class="intro-progress-bar" id="intro-progress-bar"></div>
+        </div>
+        <div class="intro-status" id="intro-status">INITIALIZING TACTICAL INTERFACE...</div>
+      </div>
+    </div>
+
+    <!-- Top Tactical HUD -->
+    <header class="hud-header">
+      <div class="hud-brand">
+        <span class="hud-dot"></span>
+        <div class="hud-brand-text">
+          <span class="hud-title">SCMINI</span>
+          <span class="hud-subtitle">STUDENT COUNCIL // 05</span>
+        </div>
+      </div>
+
+      <nav class="hud-nav" aria-label="เลือกสมาชิกสภา">
+        <button class="hud-chip" data-open-index="0">01</button>
+        <button class="hud-chip" data-open-index="1">02</button>
+        <button class="hud-chip" data-open-index="2">03</button>
+        <button class="hud-chip" data-open-index="3">04</button>
+        <button class="hud-chip" data-open-index="4">05</button>
+      </nav>
+
+      <div class="hud-actions">
+        <button id="replay-intro-btn" class="hud-btn" type="button" title="เล่นอินโทรอีกครั้ง">
+          <span class="hud-btn-icon">↻</span>
+          <span class="hud-btn-label">REPLAY</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Showcase -->
+    <main class="page-shell">
+      <section class="hero-intro">
+        <div class="hero-eyebrow">
+          <span class="line"></span>
+          <span>EXECUTIVE DIVISION · 2026</span>
+          <span class="line"></span>
+        </div>
+        <h1 class="hero-title">
+          สภา<span>นักเรียน</span> SCMINI
+        </h1>
+        <p class="hero-desc">
+          กดที่การ์ดสมาชิกแต่ละคนเพื่อเปิดดูแฟ้มข้อมูลแบบเต็มจอ พร้อมลองอัปโหลดรูปเดี่ยวของคุณได้ทันที
+        </p>
+      </section>
+
+      <!-- Featured #1 Card + 2x2 Grid -->
+      <section class="roster-stage" aria-label="รายชื่อสมาชิกสภานักเรียน">
+        <div id="featured-slot" class="featured-slot"></div>
+        <div id="grid-slot" class="grid-slot"></div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="footer-stripe"></div>
+        <div class="footer-content">
+          <span>SCMINI STUDENT COUNCIL // ALL 5 MEMBERS READY</span>
+          <span>DESIGNED FOR MOBILE · TABLET · DESKTOP</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Full-Screen Operator Dossier Modal -->
+    <div
+      id="dossier-modal"
+      class="dossier-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modal-member-name"
+    >
+      <div class="dossier-backdrop" id="dossier-backdrop"></div>
+      <div class="dossier-panel" id="dossier-panel">
+        <div class="dossier-accent-bg" id="dossier-accent-bg"></div>
+        <div class="dossier-giant-word" id="dossier-giant-word"></div>
+        <div class="dossier-slashes" aria-hidden="true"></div>
+
+        <button class="dossier-close" id="dossier-close" type="button" aria-label="ปิดหน้าต่าง">
+          ✕
+        </button>
+
+        <div class="dossier-body">
+          <!-- Left: Portrait Stage -->
+          <div class="dossier-portrait-col">
+            <div class="dossier-portrait-frame">
+              <div class="portrait-ring portrait-ring-1"></div>
+              <div class="portrait-ring portrait-ring-2"></div>
+              <div class="portrait-visual" id="dossier-portrait-visual"></div>
+              <div class="portrait-hud-tag" id="dossier-code-tag">UNIT-01</div>
+            </div>
+
+            <div class="dossier-upload-row">
+              <label class="upload-btn" for="photo-upload-input">
+                <span>＋</span> ใส่รูปเดี่ยวทดสอบ
+              </label>
+              <input
+                id="photo-upload-input"
+                type="file"
+                accept="image/*"
+                hidden
+              />
+              <button id="photo-reset-btn" class="reset-photo-btn" type="button">
+                รีเซ็ต
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Profile & Stats -->
+          <div class="dossier-info-col">
+            <div class="dossier-faction" id="dossier-faction"></div>
+            <div class="dossier-stars" id="dossier-stars"></div>
+            <h2 class="dossier-name" id="modal-member-name"></h2>
+            <div class="dossier-role-en" id="dossier-role-en"></div>
+            <p class="dossier-motto" id="dossier-motto"></p>
+
+            <div class="dossier-bio" id="dossier-bio"></div>
+
+            <div class="dossier-section-title">CORE CAPABILITIES</div>
+            <div class="dossier-stats" id="dossier-stats"></div>
+
+            <div class="dossier-section-title">KEY MISSIONS</div>
+            <ul class="dossier-missions" id="dossier-missions"></ul>
+
+            <div class="dossier-nav">
+              <button id="prev-member-btn" class="nav-arrow-btn" type="button">
+                ← คนก่อนหน้า
+              </button>
+              <span class="nav-counter" id="nav-counter">01 / 05</span>
+              <button id="next-member-btn" class="nav-arrow-btn" type="button">
+                คนถัดไป →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
